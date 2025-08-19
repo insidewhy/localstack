@@ -1,9 +1,12 @@
 import re
 from typing import Any
 
+from botocore.exceptions import ParamValidationError
+
 from localstack.services.cloudformation.engine.v2.change_set_model import (
     Maybe,
     NodeIntrinsicFunction,
+    NodeProperty,
     NodeTemplate,
     Nothing,
     is_nothing,
@@ -165,3 +168,9 @@ class ChangeSetModelValidator(ChangeSetModelPreproc):
             return super().visit_node_intrinsic_function_fn_select(node_intrinsic_function)
         except RuntimeError:
             return self.visit(node_intrinsic_function.arguments)
+
+    def visit_node_property(self, node_property: NodeProperty) -> PreprocEntityDelta:
+        try:
+            return super().visit_node_property(node_property)
+        except ParamValidationError:
+            return self.visit(node_property.value)
