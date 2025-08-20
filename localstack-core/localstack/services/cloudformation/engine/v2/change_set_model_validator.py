@@ -4,6 +4,7 @@ from typing import Any
 from localstack.services.cloudformation.engine.v2.change_set_model import (
     Maybe,
     NodeIntrinsicFunction,
+    NodeResource,
     NodeTemplate,
     Nothing,
     is_nothing,
